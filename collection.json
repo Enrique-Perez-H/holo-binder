@@ -1,5 +1,5 @@
 {
- "updatedAt": 1795684196137,
+ "updatedAt": 1795684212968,
  "cards": {
   "ja:SV8a-002": {
    "qty": 1,
@@ -2677,8 +2677,8 @@
    "wishAt": "2026-10-27"
   },
   "ja:M5-113": {
-   "qty": 0,
-   "wish": true,
+   "qty": 1,
+   "wish": false,
    "target": null,
    "addedAt": "2026-10-27",
    "name": "メガシャンデラex",
@@ -4889,6 +4889,66 @@
    "setId": "SV8a",
    "setName": "テラスタルフェスex",
    "cm": 803342
+  },
+  "ja:M5-104": {
+   "qty": 1,
+   "wish": false,
+   "target": null,
+   "addedAt": "2026-11-26",
+   "name": "クラッシュハンマー",
+   "localId": "104",
+   "image": "ho:M5/050324_T_KURASSHIXYUHANMA.jpg",
+   "setId": "M5",
+   "setName": "アビスアイ",
+   "cm": 888649
+  },
+  "ja:M5-102": {
+   "qty": 1,
+   "wish": false,
+   "target": null,
+   "addedAt": "2026-11-26",
+   "name": "アイアンディフェンダー",
+   "localId": "102",
+   "image": "ho:M5/050322_T_AIANDEIFUENDA.jpg",
+   "setId": "M5",
+   "setName": "アビスアイ",
+   "cm": 888647
+  },
+  "ja:M5-100": {
+   "qty": 1,
+   "wish": false,
+   "target": null,
+   "addedAt": "2026-11-26",
+   "name": "モルペコex",
+   "localId": "100",
+   "image": "ho:M5/050320_P_MORUPEKOEX.jpg",
+   "setId": "M5",
+   "setName": "アビスアイ",
+   "cm": 888645
+  },
+  "ja:M5-096": {
+   "qty": 1,
+   "wish": false,
+   "target": null,
+   "addedAt": "2026-11-26",
+   "name": "メガゼラオラex",
+   "localId": "096",
+   "image": "ho:M5/050316_P_MZERAORAEX.jpg",
+   "setId": "M5",
+   "setName": "アビスアイ",
+   "cm": 888641
+  },
+  "ja:M5-094": {
+   "qty": 1,
+   "wish": false,
+   "target": null,
+   "addedAt": "2026-11-26",
+   "name": "ラランテスex",
+   "localId": "094",
+   "image": "ho:M5/050314_P_RARANTESUEX.jpg",
+   "setId": "M5",
+   "setName": "アビスアイ",
+   "cm": 888639
   }
  }
 }
