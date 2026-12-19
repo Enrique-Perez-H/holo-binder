@@ -116,6 +116,10 @@ def main(guide_source=up.GUIDE_URL):
             print(f"{lang}: couldn't read the set list ({e})")
             chosen[lang] = []
 
+    # TCGdex links some Japanese sets to a foreign-language expansion (e.g. M6a); use the Japanese cards' ids
+    for info in cache["cards"].get("ja", {}).values():
+        info["pid"] = up.fix_pid("ja", info.get("pid"))
+
     # boxes: same lookup as the price job (expansion from the cards' Cardmarket ids)
     set_ids = {f"{lang}:{sid}": [cache["cards"][lang][c["id"]]["pid"] for c in cs if cache["cards"].get(lang, {}).get(c["id"], {}).get("pid")]
                for (lang, sid), cs in cards_of.items()}

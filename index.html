@@ -287,8 +287,12 @@ const iconBadge = id => `<span class="logo">${esc(id)}</span>`;
 const keyOf = (lang, id) => lang + ":" + id;
 
 /* ---------- prices ---------- */
+/* Prices for cards TCGdex links to the wrong-language Cardmarket product (from the daily job's history.json "fix"). */
+let PFIX = {};
 function pickPrice(cm) {
   if (!cm) return null;
+  const x = PFIX[cm.idProduct];
+  if (x) cm = { trend: x[1], avg: x[2], low: x[3], avg1: x[4], avg7: x[5], avg30: x[6], "trend-holo": x[7], updated: cm.updated, idProduct: x[0] };
   const g = f => cm[f] ?? cm[f + "-holo"] ?? null;
   const p = { trend: g("trend"), avg: g("avg"), low: g("low"), avg1: g("avg1"), avg7: g("avg7"), avg30: g("avg30"), updated: cm.updated, idProduct: cm.idProduct };
   /* Cardmarket's "-holo" fields are the foil price. When the card also has a normal price, that is the reverse holo. */
@@ -327,7 +331,7 @@ const lastRow = (k, d) => { const h = (store.prices[k] || []).filter(x => (!d ||
 
 async function fetchCard(lang, id) {
   const c = await api(`/${lang}/cards/${encodeURIComponent(id)}`);
-  await jaImgReady; patchImages(lang, [c]);
+  await jaImgReady; await boxReady; patchImages(lang, [c]);
   const p = pickPrice(c.pricing && c.pricing.cardmarket);
   const k = keyOf(lang, id);
   recordPrice(k, p);
@@ -845,6 +849,7 @@ const spriteOf = dex => `https://raw.githubusercontent.com/PokeAPI/sprites/maste
 /* price and details of one card, without saving anything to your collection */
 async function giftInfo(lang, id) {
   const c = await api(`/${lang}/cards/${encodeURIComponent(id)}`);
+  await boxReady;
   const p = pickPrice(c.pricing && c.pricing.cardmarket);
   return { id, name: c.name, localId: c.localId, rarity: c.rarity && c.rarity !== "None" ? c.rarity : "", setName: c.set ? setName(lang, c.set.id, c.set.name) : "", image: c.image,
     variants: c.variants || {}, price: p ? mainPrice(p) : null, rev: p && p.rev ? mainPrice(p.rev) : null, cm: p && p.idProduct };
@@ -1138,16 +1143,19 @@ async function push(retry = true) {
 }
 
 /* Booster box prices come from the daily job's history.json (served next to the app by GitHub Pages). */
-let boxData = null;
+let boxData = null, boxDone;
+const boxReady = new Promise(r => { boxDone = r; });
 async function loadBoxes() {
   try {
     const res = await fetch("history.json?" + Date.now());
     if (!res.ok) return;
     boxData = await res.json();
+    PFIX = boxData.fix || {};
+    boxDone();
     if (state.tab === "value" && !state.stack.length && !closeSheet) renderValue();
     else if (state.tab === "home" && !state.stack.length && !closeSheet) renderHome();
     else if (state.stack.length && !closeSheet) { const top = state.stack[state.stack.length - 1]; if (top.type === "set") renderSet(top.id); }
-  } catch (e) {}
+  } catch (e) {} finally { boxDone(); }
 }
 /* [{ name, rows }] for the booster boxes of a set, with the cheapest listing first */
 function boxesFor(lang, setId) {
