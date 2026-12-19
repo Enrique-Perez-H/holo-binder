@@ -53,13 +53,67 @@ def fetch_json(url):
         return json.load(resp)
 
 
+FOREIGN = re.compile(r"Chinese|S-Ch|T-Ch|Korean|Thai|Indonesian")
+JAPANESE = re.compile(r"\bJP\b|Japanese")
+_REMAP = None
+
+
+def pid_remap():
+    """{wrong Cardmarket id (as text): right id (int)} for Japanese cards that TCGdex links to a foreign-language expansion.
+
+    Example: TCGdex's M6a (30th Celebration) cards point at the Simplified Chinese expansion, whose cards are
+    priced differently from the Japanese ones. A foreign expansion is swapped for the Japanese sibling only when
+    the sibling has "JP" sealed products and the same cards, in the same order, so a wrong guess is not possible.
+    Fetched once per run; returns {} if Cardmarket's catalogs can't be read."""
+    global _REMAP
+    if _REMAP is not None:
+        return _REMAP
+    _REMAP = {}
+    try:
+        sealed = fetch_json(CATALOG % "nonsingles")["products"]
+        singles = fetch_json(CATALOG % "singles")["products"]
+    except Exception as e:
+        print(f"Couldn't read the Cardmarket catalogs for the language check: {e}")
+        return _REMAP
+    tags = {}
+    for p in sealed:
+        t = tags.setdefault(p["idExpansion"], set())
+        if FOREIGN.search(p["name"]):
+            t.add("foreign")
+        elif JAPANESE.search(p["name"]):
+            t.add("jp")
+    cards = {}
+    for p in singles:
+        cards.setdefault(p["idExpansion"], []).append(p)
+    for v in cards.values():
+        v.sort(key=lambda c: c["idProduct"])
+    by_names = {}
+    for e, v in cards.items():
+        t = tags.get(e, set())
+        if "jp" in t and "foreign" not in t:
+            by_names.setdefault(tuple(c["name"] for c in v), []).append(e)
+    for e, t in tags.items():
+        if "foreign" not in t or "jp" in t or e not in cards:
+            continue
+        sibs = by_names.get(tuple(c["name"] for c in cards[e]), [])
+        if len(sibs) == 1:
+            _REMAP.update({str(b["idProduct"]): g["idProduct"] for b, g in zip(cards[e], cards[sibs[0]])})
+            print(f"Language fix: expansion {e} (foreign) -> {sibs[0]} (Japanese), {len(cards[e])} cards")
+    return _REMAP
+
+
+def fix_pid(lang, pid):
+    return pid_remap().get(str(pid), pid) if lang == "ja" and pid else pid
+
+
 def set_keys(collection):
     """{"ja:M6": [cardmarket ids of its cards], ...} for every set that has a card in the collection."""
     sets = {}
     for key, card in collection.get("cards", {}).items():
         set_id = card.get("setId")
         if set_id and card.get("cm"):
-            sets.setdefault(key.split(":")[0] + ":" + set_id, []).append(card["cm"])
+            lang = key.split(":")[0]
+            sets.setdefault(lang + ":" + set_id, []).append(fix_pid(lang, card["cm"]))
     return sets
 
 
@@ -108,7 +162,7 @@ def find_set_cards(sets, setcards, date):
     def card_id(lang, card):
         try:
             cm = (fetch_json(TCGDEX % (lang, "cards/" + urllib.parse.quote(card["id"]))).get("pricing") or {}).get("cardmarket") or {}
-            return card["localId"], cm.get("idProduct")
+            return card["localId"], fix_pid(lang, cm.get("idProduct"))
         except Exception:
             return card["localId"], None
 
@@ -135,7 +189,7 @@ def main(guide_source=GUIDE_URL):
         print("No collection.json yet. Connect the app to this repo first.")
         return 0
 
-    ids = {str(c["cm"]) for c in collection.get("cards", {}).values() if c.get("cm")}
+    ids = {str(fix_pid(k.split(":")[0], c["cm"])) for k, c in collection.get("cards", {}).items() if c.get("cm")}
     if not ids:
         print("No tracked cards with a Cardmarket ID yet.")
         return 0
@@ -205,6 +259,13 @@ def main(guide_source=GUIDE_URL):
                 prices[number] = price
         setprices[key] = prices
 
+    # Prices for cards TCGdex links to the wrong language, so the app can swap them in (see pid_remap)
+    history["fix"] = {}
+    for wrong, right in pid_remap().items():
+        g = by_id.get(str(right))
+        if g and (g.get("trend") is not None or g.get("avg") is not None or g.get("low") is not None):
+            rev = next((g.get(f + "-holo") for f in ("trend", "avg", "low") if g.get(f + "-holo")), None)
+            history["fix"][wrong] = [right, g.get("trend"), g.get("avg"), g.get("low"), g.get("avg1"), g.get("avg7"), g.get("avg30"), rev]
     history["updated"] = date
     history["source"] = "Cardmarket price guide"
     HISTORY.write_text(json.dumps(history, separators=(",", ":"), sort_keys=True), encoding="utf-8")
