@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798106605665,
+ "updatedAt": 1798107214732,
  "cards": {
   "ja:SV8a-002": {
    "qty": 1,
@@ -4995,7 +4995,8 @@
    "localId": "090",
    "image": "ho:M5/050310_P_ZARUDO.jpg",
    "setId": "M5",
-   "setName": "アビスアイ"
+   "setName": "アビスアイ",
+   "cm": 888635
   },
   "ja:M5-086": {
    "qty": 1,
@@ -5006,7 +5007,8 @@
    "localId": "086",
    "image": "ho:M5/050306_P_RAIBORUTO.jpg",
    "setId": "M5",
-   "setName": "アビスアイ"
+   "setName": "アビスアイ",
+   "cm": 888631
   },
   "ja:M5-082": {
    "qty": 1,
@@ -5029,7 +5031,8 @@
    "localId": "083",
    "image": "ho:M5/050303_P_GURENARUMA.jpg",
    "setId": "M5",
-   "setName": "アビスアイ"
+   "setName": "アビスアイ",
+   "cm": 888628
   },
   "ja:M5-084": {
    "qty": 1,
