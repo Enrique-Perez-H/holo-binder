@@ -1,5 +1,5 @@
 {
- "updatedAt": 1795684212968,
+ "updatedAt": 1798106583551,
  "cards": {
   "ja:SV8a-002": {
    "qty": 1,
@@ -4949,6 +4949,30 @@
    "setId": "M5",
    "setName": "アビスアイ",
    "cm": 888639
+  },
+  "ja:M6-090": {
+   "qty": 1,
+   "wish": false,
+   "target": null,
+   "addedAt": "2026-12-24",
+   "name": "ヒートロトムex",
+   "localId": "090",
+   "image": "ho:M6/050531_P_HITOROTOMUIEKKUSU.jpg",
+   "setId": "M6",
+   "setName": "ストームエメラルダ",
+   "cm": 900116
+  },
+  "ja:M6-105": {
+   "qty": 1,
+   "wish": false,
+   "target": null,
+   "addedAt": "2026-12-24",
+   "name": "ニトロ炎エネルギー",
+   "localId": "105",
+   "image": "ho:M6/050546_E_NITOROHONOOENERUGI.jpg",
+   "setId": "M6",
+   "setName": "ストームエメラルダ",
+   "cm": 900138
   }
  }
 }
