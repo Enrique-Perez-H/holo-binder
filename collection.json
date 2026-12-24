@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798106583551,
+ "updatedAt": 1798106597036,
  "cards": {
   "ja:SV8a-002": {
    "qty": 1,
@@ -4973,6 +4973,40 @@
    "setId": "M6",
    "setName": "ストームエメラルダ",
    "cm": 900138
+  },
+  "ja:M5-091": {
+   "qty": 1,
+   "wish": false,
+   "target": null,
+   "addedAt": "2026-12-24",
+   "name": "トリデプス",
+   "localId": "091",
+   "image": "ho:M5/050311_P_TORIDEPUSU.jpg",
+   "setId": "M5",
+   "setName": "アビスアイ",
+   "cm": 888636
+  },
+  "ja:M5-090": {
+   "qty": 1,
+   "wish": false,
+   "target": null,
+   "addedAt": "2026-12-24",
+   "name": "ザルード",
+   "localId": "090",
+   "image": "ho:M5/050310_P_ZARUDO.jpg",
+   "setId": "M5",
+   "setName": "アビスアイ"
+  },
+  "ja:M5-086": {
+   "qty": 1,
+   "wish": false,
+   "target": null,
+   "addedAt": "2026-12-24",
+   "name": "ライボルト",
+   "localId": "086",
+   "image": "ho:M5/050306_P_RAIBORUTO.jpg",
+   "setId": "M5",
+   "setName": "アビスアイ"
   }
  }
 }
