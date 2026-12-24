@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798106597036,
+ "updatedAt": 1798106605665,
  "cards": {
   "ja:SV8a-002": {
    "qty": 1,
@@ -5007,6 +5007,41 @@
    "image": "ho:M5/050306_P_RAIBORUTO.jpg",
    "setId": "M5",
    "setName": "アビスアイ"
+  },
+  "ja:M5-082": {
+   "qty": 1,
+   "wish": false,
+   "target": null,
+   "addedAt": "2026-12-24",
+   "name": "カリキリ",
+   "localId": "082",
+   "image": "ho:M5/050302_P_KARIKIRI.jpg",
+   "setId": "M5",
+   "setName": "アビスアイ",
+   "cm": 888627
+  },
+  "ja:M5-083": {
+   "qty": 1,
+   "wish": false,
+   "target": null,
+   "addedAt": "2026-12-24",
+   "name": "グレンアルマ",
+   "localId": "083",
+   "image": "ho:M5/050303_P_GURENARUMA.jpg",
+   "setId": "M5",
+   "setName": "アビスアイ"
+  },
+  "ja:M5-084": {
+   "qty": 1,
+   "wish": false,
+   "target": null,
+   "addedAt": "2026-12-24",
+   "name": "トサキント",
+   "localId": "084",
+   "image": "ho:M5/050304_P_TOSAKINTO.jpg",
+   "setId": "M5",
+   "setName": "アビスアイ",
+   "cm": 888629
   }
  }
 }
